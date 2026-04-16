@@ -1,0 +1,84 @@
+
+:root{
+  --header:#f8770d; --nav:#be5a08; --accent:#c56b1a; --left:#efb082; --right:#ffffff;
+  --yellow:#ffd400; --text:#111111; --footer:#d56507; --border:#d9d9d9;
+}
+*{box-sizing:border-box;} html,body{margin:0;padding:0;}
+body{font-family:Arial, Helvetica, sans-serif;background:#ffffff;color:var(--text);}
+img{display:block;max-width:100%;height:auto;} a{text-decoration:none;} .page{width:100%;}
+.site-header{background:var(--header);color:#ffffff;text-align:center;padding:72px 20px 86px;}
+.site-header h1{margin:0;font-size:42px;line-height:1.15;font-weight:700;}
+.site-header .tagline,.site-header .page-title{margin:28px 0 0;font-size:17px;line-height:1.2;font-weight:700;}
+.site-header .tagline em{font-style:italic;font-weight:400;}
+.main-nav{background:var(--nav);border-bottom:4px solid var(--yellow);}
+.main-nav ul{list-style:none;margin:0;padding:0 0 0 26px;display:flex;gap:34px;align-items:center;min-height:58px;flex-wrap:wrap;}
+.main-nav a{color:#ffffff;font-size:18px;line-height:1;padding:10px 0;}
+.main-nav a:hover{color:#ffe4cf;} .main-nav a:active{color:#ffd0aa;} .main-nav a:visited{color:#ffffff;}
+.content{display:flex;align-items:stretch;width:100%;}
+.left-col{width:30%;background:var(--left);padding:48px 24px 34px;}
+.right-col{width:70%;background:var(--right);padding:48px 24px 34px;border-left:1px solid #e0e0e0;}
+.full-col{width:100%;background:var(--right);padding:48px 24px 34px;}
+.left-col h2,.left-col h1{margin:0 0 26px;font-size:30px;line-height:1.1;font-weight:700;}
+.left-col .small-title{margin-top:0;margin-bottom:28px;font-size:17px;font-weight:700;}
+.left-col p,.right-col p,.full-col p{margin:0 0 28px;font-size:18px;line-height:1.15;}
+.right-col h2,.full-col h2{margin:0 0 24px;color:var(--accent);font-size:32px;line-height:1.12;font-weight:700;}
+.right-col h3,.full-col h3{margin:0 0 16px;font-size:18px;line-height:1.15;font-weight:700;}
+.lead{margin-bottom:24px;font-size:17px;font-weight:700;}
+.photo-block{margin:0 0 30px;} .photo-index-right,.photo-index-bottom{width:390px;max-width:100%;margin:18px 0 30px 18px;}
+.photo-index-left{width:100%;max-width:430px;margin:6px 0 26px;}
+.toonvorming{margin-top:26px;} .toonvorming h3{margin-bottom:16px;font-size:22px;font-weight:700;}
+.role{margin:-4px 0 28px;font-size:18px;font-weight:700;}
+.hannah-img{float:right;width:295px;margin:6px 36px 18px 32px;}
+.jesse-wrap{margin-top:36px;} .jesse-wrap:after,.over-right:after{content:"";display:block;clear:both;}
+.jesse-img{float:left;width:320px;margin:12px 44px 18px 34px;}
+.subheading{font-size:22px;font-weight:700;margin:26px 0 18px;}
+.divider{border:0;border-top:2px solid var(--border);margin:18px 0 12px;}
+.article{margin:0 0 24px;} .article .article-title{margin:0 0 10px;font-size:18px;line-height:1.15;}
+.article hr{border:0;border-top:2px solid #c9c9c9;margin:0 0 12px;}
+.agenda-item{margin-bottom:26px;padding-bottom:14px;border-bottom:2px solid #c9c9c9;}
+.agenda-meta{font-weight:700;margin-bottom:10px;}
+.contact-left .address{font-size:18px;line-height:1.15;margin-bottom:26px;}
+.map-wrap iframe{width:100%;height:300px;border:none;}
+.contact-right .intro{font-size:18px;font-weight:700;margin-bottom:34px;}
+.contact-form{max-width:none;}
+.form-group{margin-bottom:18px;}
+.form-group label{display:block;margin-bottom:10px;font-size:18px;line-height:1.15;}
+.form-control{width:100%;border:1px solid #cfcfcf;border-radius:5px;background:#ffffff;padding:14px 16px;font-size:16px;font-family:Arial, Helvetica, sans-serif;}
+textarea.form-control{min-height:250px;resize:vertical;}
+button,.button{display:inline-block;border:none;border-radius:4px;background:var(--accent);color:#ffffff;font-size:18px;font-weight:700;padding:14px 24px;}
+button:hover,.button:hover{background:#a94e14;cursor:pointer;}
+button:active,.button:active{background:#8c3f0f;transform:scale(.98);}
+.blog-grid{display:grid;grid-template-columns:repeat(3, 1fr);gap:22px;}
+.blog-card{background:#fff7f0;border:1px solid #e7c6aa;padding:18px;border-radius:8px;}
+.blog-card h3{color:var(--accent);font-size:24px;margin-bottom:12px;}
+.blog-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:24px;align-items:center;}
+.blog-message{display:none;background:#fff5cc;border:1px solid #f0d98c;padding:12px 14px;margin:14px 0 22px;border-radius:6px;}
+.ui-accordion .ui-accordion-header{font-family:Arial, Helvetica, sans-serif;}
+.detail-wrapper{display:grid;grid-template-columns:2fr 1fr;gap:24px;}
+.preview-list{margin-top:24px;} .preview-list .blog-card{margin-bottom:16px;}
+.site-footer{background:var(--footer);color:#000000;text-align:center;padding:40px 20px 34px;}
+.site-footer p{margin:0;font-size:17px;line-height:1.15;font-weight:700;} .site-footer p + p{margin-top:6px;}
+@media (max-width: 900px){.blog-grid{grid-template-columns:1fr;} .detail-wrapper{grid-template-columns:1fr;}}
+@media (max-width: 768px){
+  .site-header{padding:58px 16px 56px;} .site-header h1{font-size:28px;}
+  .site-header .tagline,.site-header .page-title{margin-top:20px;font-size:15px;}
+  .main-nav ul{padding:16px 0 18px;min-height:0;flex-direction:column;gap:18px;justify-content:center;align-items:center;}
+  .main-nav a{display:block;padding:0;font-size:16px;}
+  .content{flex-direction:column;}
+  .left-col,.right-col,.full-col{width:100%;padding:28px 14px 18px;border-left:none;}
+  .left-col h2,.left-col h1{margin-bottom:24px;font-size:26px;}
+  .left-col p,.right-col p,.full-col p,.contact-left .address{font-size:16px;line-height:1.12;margin-bottom:24px;}
+  .left-col .small-title{font-size:14px;margin-bottom:22px;}
+  .right-col h2,.full-col h2{font-size:24px;margin-bottom:18px;}
+  .right-col h3,.full-col h3,.toonvorming h3,.subheading{font-size:18px;}
+  .lead,.role,.contact-right .intro{font-size:14px !important;line-height:1.15;}
+  .photo-index-left,.photo-index-right,.photo-index-bottom{width:100%;max-width:none;margin:14px 0 24px;}
+  .hannah-img{float:right;width:115px;margin:4px 6px 10px 14px;}
+  .jesse-img{float:left;width:110px;margin:6px 14px 8px 0;}
+  .map-wrap iframe{height:260px;}
+  .form-group label{font-size:16px;margin-bottom:8px;}
+  .form-control{font-size:14px;padding:11px 14px;}
+  textarea.form-control{min-height:150px;}
+  button,.button{font-size:16px;padding:12px 22px;}
+  .site-footer{padding:28px 16px 24px;} .site-footer p{font-size:14px;}
+}

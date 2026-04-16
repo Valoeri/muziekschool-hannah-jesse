@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog beheer - Muziekschool H&amp;J</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Muziekschool H&amp;J</h1>
+      <p class="page-title">Blog</p>
+    </header>
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overons.html">Over ons</a></li>
+        <li><a href="tarieven.html">Tarieven</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="motivatie.html">Motivatie</a></li>
+      </ul>
+    </nav>
+<main class="content">
+  <section class="full-col">
+    <h2>Blog beheer</h2>
+<p class="lead">Dit formulier doet alsof er een artikel wordt toegevoegd. In deze opleiding is vooral geleerd hoe informatie uit een document gehaald kan worden. Daarom wordt het nieuwe artikel hier als voorbeeld en preview getoond.</p>
+<div class="detail-wrapper">
+  <section>
+    <form id="beheerForm">
+<div class="form-group">
+  <label for="titel">Titel van artikel</label>
+  <input class="form-control" id="titel" name="titel" type="text">
+</div>
+<div class="form-group">
+  <label for="auteur">Auteur</label>
+  <input class="form-control" id="auteur" name="auteur" type="text">
+</div>
+<div class="form-group">
+  <label for="samenvatting">Korte samenvatting</label>
+  <textarea class="form-control" id="samenvatting" name="samenvatting"></textarea>
+</div>
+<button type="submit">Voeg zogenaamd toe</button>
+</form>
+<div class="blog-message" id="beheerMelding"></div>
+<div class="preview-list" id="previewList"></div>
+</section>
+<aside>
+  <div id="beheerAccordion">
+    <h3>Gebruikte technieken</h3>
+    <div>
+      <p>Op deze pagina worden jQuery, Ajax, een jQuery plugin, jQuery UI, validatie en een animatie gecombineerd.</p>
+    </div>
+<h3>Formuliervalidatie</h3>
+<div>
+  <p>De velden titel, auteur en samenvatting zijn verplicht. Lege of te korte invoer wordt direct gemeld.</p>
+</div>
+<h3>Animatie</h3>
+<div>
+  <p>De melding en de preview van het artikel verschijnen met een animatie, zodat de pagina gebruiksvriendelijker aanvoelt.</p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© Copyright 2021 Muziekschool H&amp;J</p>
+  <p>(Dit is een oefenopdracht, alle informatie op deze website is fictief.)</p>
+</footer>
+</div>
+<script src="js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="js/jquery.readingGlow.js"></script>
+<script src="js/blog.js"></script>
+<script>
+function validateForm(){
+  const titel = $('#titel').val().trim();
+  const auteur = $('#auteur').val().trim();
+  const samenvatting = $('#samenvatting').val().trim();
+  const fouten = [];
+  if (titel.length < 3) fouten.push('De titel moet minimaal 3 tekens bevatten.');
+  if (auteur.length < 2) fouten.push('De auteur moet minimaal 2 tekens bevatten.');
+  if (samenvatting.length < 20) fouten.push('De samenvatting moet minimaal 20 tekens bevatten.');
+  return fouten;
+}
+$(function(){
+  $('#beheerAccordion').accordion({ collapsible:true, heightStyle:'content' });
+  $('#beheerForm').on('submit', function(e){
+    e.preventDefault();
+    const fouten = validateForm();
+    const $melding = $('#beheerMelding');
+    if (fouten.length) {
+      $melding.stop(true, true).html('<strong>Controleer het formulier:</strong><br>' + fouten.join('<br>')).fadeIn(200);
+      return;
+    }
+    const titel = $('#titel').val().trim();
+    const auteur = $('#auteur').val().trim();
+    const samenvatting = $('#samenvatting').val().trim();
+    const kaart = `<article class="blog-card"><h3>${titel}</h3><p class="lead"><strong>Nieuw concept door ${auteur}</strong></p><p>${samenvatting}</p></article>`;
+    $melding.stop(true, true).html('Het artikel is zogenaamd toegevoegd. In deze opdracht wordt het document niet echt aangepast, maar het artikel wordt wel als preview getoond.').slideDown(250).delay(1200).fadeOut(500);
+    $('#previewList').prepend(kaart);
+    $('#previewList .blog-card').first().hide().slideDown(300).readingGlow();
+    this.reset();
+  });
+});
+</script>
+</body>
+</html>

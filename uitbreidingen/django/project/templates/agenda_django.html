@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <title>Agenda via Django</title>
+</head>
+<body>
+<h1>Agenda via Django-admin</h1>{% for activiteit in activiteiten %}
+<article>
+    <h2>{{ activiteit.omschrijving }}</h2>
+    <p>Datum: {{ activiteit.datum }}</p>
+    <p>Tijd: {{ activiteit.begintijd }} - {{ activiteit.eindtijd }}</p>
+    <p>Kosten: {{ activiteit.kosten }}</p>
+</article>{% endfor %}
+</body>
+</html>

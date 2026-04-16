@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog - Muziekschool H&amp;J</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Muziekschool H&amp;J</h1>
+      <p class="page-title">Blog</p>
+    </header>
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overons.html">Over ons</a></li>
+        <li><a href="tarieven.html">Tarieven</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="motivatie.html">Motivatie</a></li>
+      </ul>
+    </nav>
+<main class="content">
+  <section class="full-col">
+    <h2>Blog</h2>
+<p class="lead">Op deze overzichtspagina worden met Ajax automatisch drie blogartikelen geladen uit een apart HTML-document met vijf artikelen.</p>
+<div class="blog-toolbar">
+  <a class="button" href="blog-beheer.html">Ga naar beheerpagina</a>
+  <a class="button" href="blog-detail.html?id=1">Voorbeeld detailpagina</a>
+</div>
+<div class="blog-message" id="blogStatus"></div>
+<div class="blog-grid" id="blogOverview"></div>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© Copyright 2021 Muziekschool H&amp;J</p>
+  <p>(Dit is een oefenopdracht, alle informatie op deze website is fictief.)</p>
+</footer>
+</div>
+<script src="js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="js/jquery.readingGlow.js"></script>
+<script src="js/blog.js"></script>
+<script>
+$(function(){
+  renderBlogOverview('#blogOverview', 'blog-detail.html');
+  $('#blogStatus').text('De blogartikelen worden geladen via Ajax.').slideDown(250).delay(800).fadeOut(500);
+});
+</script>
+</body>
+</html>

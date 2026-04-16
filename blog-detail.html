@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog detail - Muziekschool H&amp;J</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Muziekschool H&amp;J</h1>
+      <p class="page-title">Blog</p>
+    </header>
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overons.html">Over ons</a></li>
+        <li><a href="tarieven.html">Tarieven</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="motivatie.html">Motivatie</a></li>
+      </ul>
+    </nav>
+<main class="content">
+  <section class="full-col">
+    <h2>Blog detail</h2>
+<div class="detail-wrapper">
+  <article id="blogDetail" class="blog-card"></article>
+<aside><div id="blogAccordion">
+  <h3>Meer blogopties</h3>
+  <div>
+    <p><a class="button" href="blog.html">Terug naar overzicht</a></p>
+    <p><a class="button" href="blog-beheer.html">Naar beheerpagina</a></p>
+  </div>
+<h3>Wat gebeurt hier?</h3>
+<div><p>Deze detailpagina leest met Ajax alle artikelen uit het HTML-gegevensbestand en toont vervolgens één artikel op basis van het id in de URL.</p>
+</div>
+</div>
+</aside>
+</div>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© Copyright 2021 Muziekschool H&amp;J</p>
+  <p>(Dit is een oefenopdracht, alle informatie op deze website is fictief.)</p>
+</footer>
+</div>
+<script src="js/script.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+<script src="js/jquery.readingGlow.js"></script>
+<script src="js/blog.js"></script>
+<script>
+function getBlogId(){ const params = new URLSearchParams(window.location.search); return params.get('id') || '1'; }
+$(function(){
+  $('#blogAccordion').accordion({ collapsible:true, heightStyle:'content' });
+  $.ajax({
+    url:'data/blogartikelen.html', method:'GET', dataType:'html',
+    success:function(html){
+      const blogId = getBlogId();
+      const $data = $('<div>').html(html);
+      const $item = $data.find('article[data-id="' + blogId + '"]').first();
+      const $target = $('#blogDetail');
+      if ($item.length) {
+        const titel = $item.find('h3').first().text();
+        const meta = $item.find('.meta').first().html();
+        const content = $item.find('.content').html();
+        $target.html('<h3>' + titel + '</h3><p class="lead">' + meta + '</p>' + content);
+        $target.hide().fadeIn(350);
+        $target.readingGlow();
+      } else {
+        $target.html('<p>Het gekozen blogartikel kon niet gevonden worden.</p>');
+      }
+    },
+    error:function(){ $('#blogDetail').html('<p>De detailpagina kon het databestand niet laden.</p>'); }
+  });
+});
+</script>
+</body>
+</html>

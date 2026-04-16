@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motivatie - Muziekschool H&amp;J</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <h1>Muziekschool H&amp;J</h1>
+      <p class="page-title">Motivatie</p>
+    </header>
+    <nav class="main-nav" aria-label="Hoofdmenu">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="overons.html">Over ons</a></li>
+        <li><a href="tarieven.html">Tarieven</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="agenda.html">Agenda</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="motivatie.html">Motivatie</a></li>
+      </ul>
+    </nav>
+<main class="content">
+  <section class="full-col">
+    <h2>Motivatie</h2>
+<p class="lead">Op deze pagina kan de bezoeker een inspirerende quote laten tonen. In de map <strong>uitbreidingen/node-react/react-project</strong> staat daarnaast het volledige React-project met NPM-afhankelijkheid.</p>
+<article class="blog-card" id="quoteCard">
+  <h3>Inspirerende quote</h3>
+  <p id="quoteText">Klik op de knop om een quote te tonen.</p>
+  <p id="quoteAuthor"></p>
+  <button id="newQuoteButton" type="button">Nieuwe quote</button>
+</article>
+</section>
+</main>
+<footer class="site-footer">
+  <p>© Copyright 2021 Muziekschool H&amp;J</p>
+  <p>(Dit is een oefenopdracht, alle informatie op deze website is fictief.)</p>
+</footer>
+</div>
+<script src="js/script.js"></script>
+<script>
+const motivatieQuotes = [{"text": "Iedere noot is een nieuwe kans om te groeien.", "author": "Muziekschool H&J"}, {"text": "Oefening maakt niet perfect, maar wel vooruitgang zichtbaar.", "author": "Jesse"}, {"text": "Muziek verbindt gevoel, techniek en plezier.", "author": "Hannah"}, {"text": "Durf te luisteren, te spelen en opnieuw te proberen.", "author": "Muziekschool H&J"}, {"text": "Een kleine stap per dag wordt een groot resultaat op het podium.", "author": "Muziekschool H&J"}];
+function toonNieuweQuote(){
+  const gekozen = motivatieQuotes[Math.floor(Math.random() * motivatieQuotes.length)];
+  document.getElementById('quoteText').textContent = '“' + gekozen.text + '”';
+  document.getElementById('quoteAuthor').textContent = '— ' + gekozen.author;
+}
+document.addEventListener('DOMContentLoaded', function(){
+  document.getElementById('newQuoteButton').addEventListener('click', toonNieuweQuote);
+  toonNieuweQuote();
+});
+</script>
+</body>
+</html>
